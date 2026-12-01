@@ -1,6 +1,6 @@
 {
-  "version": "2.9",
-  "updated": "2026-11-20",
+  "version": "3.0",
+  "updated": "2026-12-01",
   "course": {
     "title": "22603VIC - Certificate IV in Cyber Security",
     "intake": "Full-time · Semester 1, 2027",
@@ -183,7 +183,7 @@
       "date": "2027-02-11",
       "unit": "fund",
       "topics": "Topic 5- Linux Operating System (Part 2)\n---------\nCreating Users\nPermission/ Ownerships\nWildcards & Grep",
-      "activities": "C1T5L2 - Own Prems  Linux\nC1T5L3 - Wildcards Linux Commands\nComplete ITP\n\nPart 3: Practical Demonstration of Virtualisation\nTask 2  (c)\nTask 3  (a)",
+      "activities": "C1T5L2 - Own Prems  Linux\nC1T5L3 - Wildcards Linux Commands\n\nPart 3: Practical Demonstration of Virtualisation\nTask 2  (c)\nTask 3  (a)",
       "homework": "Linux Fundamentals Part 1 (TryHackMe)\n\nChallenge:\nFirst Grep (PicoCTF)\nFirst Find (PicoCTF)"
     },
     {
