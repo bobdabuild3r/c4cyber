@@ -431,7 +431,7 @@ h1 {
       if (!lines.length) return;
       var parts = lines.map(function (l) {
         if (/^-{3,}$/.test(l)) return "<hr>";
-        var m = l.match(/^(C\dT\d+L\d+\w*)(.*)$/);
+        var m = l.match(/^(C\dT\d+L\d+)(.*)$/);
         if (!m) return thmLink(l) || linkify(l);
         var lf = (unit && labFolders.filter(function (x) { return x.unit === unit; })[0]) || labFolders.filter(function (x) { return m[1].indexOf(x.prefix + "T") === 0; })[0];
         var code = "<code>" + esc(m[1]) + "</code>";
