@@ -148,8 +148,8 @@
       "unit": "general",
       "title": "Orientation",
       "topics": "Orientation\nCourse Overview\nTeams Access\nMoodle/TDC Access\nIntroduction (Knowing each other)\n\nSign Up - TryHackMe  (https://tryhackme.com/)\nSign Up - Skillsforall (https://skillsforall.com/)",
-      "activities": "",
-      "homework": "How to use TryHackMe (TryHackMe)\nOpenVPN (TryHackMe)\nStarting Out In Cyber Sec (TryHackMe)\nLearning Cyber Security (TryHackMe)\nSecurity Awareness (TryHackMe)\nCommon Attacks (TryHackMe)\nOffensive Security Intro (TryHackMe)\nIntroduction to Cybersecurity (Skillsforall)"
+      "activities": "How to use TryHackMe (TryHackMe)\nOpenVPN (TryHackMe)\nStarting Out In Cyber Sec (TryHackMe)",
+      "homework": "Learning Cyber Security (TryHackMe)\nSecurity Awareness (TryHackMe)\nCommon Attacks (TryHackMe)\nOffensive Security Intro (TryHackMe)\nIntroduction to Cybersecurity (Skillsforall)"
     },
     {
       "date": "2027-02-02",
