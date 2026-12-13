@@ -1,5 +1,5 @@
 {
-  "version": "3.5",
+  "version": "3.6",
   "updated": "2026-12-13",
   "course": {
     "title": "22603VIC - Cert IV in Cyber Security (Full time)",
@@ -19,7 +19,9 @@
     "submit": {
       "name": "studytafensw.edu.au",
       "url": "https://www.studytafensw.edu.au/"
-    }
+    },
+    "siteTheme": "ft",
+    "siteLabel": "Full-time"
   },
   "units": [
     {

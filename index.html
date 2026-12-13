@@ -325,6 +325,17 @@ h1 {
 .notice code { font-family: var(--f-mono); font-size: 13px; }
 .foot { margin-top: 28px; color: var(--muted); font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* site colours: full-time blue (default), part-time S1 green, part-time S2 plum */
+.site-strip { margin: 0 0 4px; padding: 7px 12px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font: 600 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
+:root[data-site="pt1"] { --bg: #e9f4ef; --accent: #0f6e56; --accent-soft: #dcefe7; }
+:root[data-site="pt2"] { --bg: #f6ecf2; --accent: #8a2f6b; --accent-soft: #f3e0eb; }
+@media (prefers-color-scheme: dark) {
+  :root[data-site="pt1"]:not([data-theme="light"]) { --bg: #0c1813; --accent: #5fcfa8; --accent-soft: #15342a; }
+  :root[data-site="pt2"]:not([data-theme="light"]) { --bg: #170e14; --accent: #e58cc4; --accent-soft: #3a1c30; }
+}
+:root[data-site="pt1"][data-theme="dark"] { --bg: #0c1813; --accent: #5fcfa8; --accent-soft: #15342a; }
+:root[data-site="pt2"][data-theme="dark"] { --bg: #170e14; --accent: #e58cc4; --accent-soft: #3a1c30; }
 </style>
 <!--HEAD-END-->
 </head>
@@ -332,6 +343,7 @@ h1 {
 <!--BODY-START-->
 <div class="wrap">
   <header class="masthead">
+    <div class="site-strip" id="site-strip" hidden></div>
     <div class="topline"><div class="eyebrow" id="intake">Loading schedule…</div><div class="ver" id="ver"></div></div>
     <h1 id="title">Cert IV in Cyber Security</h1>
     <div class="meta" id="meta"></div>
@@ -515,6 +527,10 @@ h1 {
   try { filter = localStorage.getItem("cert4-filter") || "all"; } catch (e) {}
 
   function render(data) {
+    var site = (data.course && data.course.siteTheme) || "ft";
+    document.documentElement.setAttribute("data-site", site);
+    var strip = document.getElementById("site-strip");
+    if (strip && data.course && data.course.siteLabel) { strip.textContent = data.course.siteLabel; strip.hidden = false; }
     var c = data.course || {};
     var units = {}; (data.units || []).forEach(function (u) { units[u.id] = u; });
     var unitColor = function (id) { return "var(--u-" + (units[id] ? id : "general") + ")"; };
