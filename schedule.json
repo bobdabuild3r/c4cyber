@@ -1,6 +1,6 @@
 {
-  "version": "3.3",
-  "updated": "2026-12-11",
+  "version": "3.5",
+  "updated": "2026-12-13",
   "course": {
     "title": "22603VIC - Cert IV in Cyber Security (Full time)",
     "intake": "Full-time · Semester 1, 2027",
@@ -189,16 +189,16 @@
     {
       "date": "2027-02-15",
       "unit": "fund",
-      "topics": "Topic 7- Network troubleshooting and testing\nTopic 8: Internet of Things (IoT)",
-      "activities": "C1T7L0 - Wireshark Introduction Lab v1.1\nC1T7L1 - Wireshark Activity 1\nC1T7L2 - Wireshark Activity 2\n\nC1T8L1 - IoTnetworks\n\nFundamentals of Cyber\nPart 1: Presentation in class",
-      "homework": "Complete Assessment Quiz\n\nTraffic Analysis Essentials (TryHackMe)\nCyberChef: The Basics (TryHackMe)"
+      "topics": "Topic 6- Networking (Part 3)\n----------\nSubnetting",
+      "activities": "Task 6 - Worksheet -IP Addresses and Subnetting\n\nhttps://www.subnetting.net/Subnetting.aspx?mode=practice",
+      "homework": ""
     },
     {
       "date": "2027-02-16",
-      "unit": "nsda",
-      "topics": "Topic 1- Securing Network Devices",
-      "activities": "C3T01L0 - ConfigSwitchSetts\nC3T01L1 - ConfigRouterSetts\nC3T01L2 - ConfigSecurePass SSH\nC3T01L3 - WLANSetup\n\nComplete the 1st Quiz of Network Sec and Data analysis",
-      "homework": "Complete Part 1: Task 1\n Questions 1.1, 1.2, 2.1,2.2"
+      "unit": "fund",
+      "topics": "Topic 7- Network troubleshooting and testing\nTopic 8: Internet of Things (IoT)",
+      "activities": "C1T7L0 - Wireshark Introduction Lab v1.1\nC1T7L1 - Wireshark Activity 1\nC1T7L2 - Wireshark Activity 2\n\nC1T8L1 - IoTnetworks\n\nFundamentals of Cyber\nPart 1: Presentation in class",
+      "homework": "Complete Assessment Quiz\n\nTraffic Analysis Essentials (TryHackMe)\nCyberChef: The Basics (TryHackMe)"
     },
     {
       "date": "2027-02-18",
@@ -210,16 +210,16 @@
     {
       "date": "2027-02-22",
       "unit": "nsda",
-      "topics": "Topic 2- Data and Database Concepts\nTopic 3- Databases as a repository for data",
-      "activities": "C3T03L1 - MariaDB InstConfig\nC3T03L2 - MongoDB InstConfig\n\nhttps://www.quackit.com/database/tutorial/what_is_a_database.cfm\n\nhttps://sqlbolt.com/ => Please complete Lessons 1 to 5 and 12 to 18 Only",
-      "homework": "Complete Part 1: Task 2: Structured and unstructured database setup"
+      "topics": "Topic 1- Securing Network Devices",
+      "activities": "C3T01L0 - ConfigSwitchSetts\nC3T01L1 - ConfigRouterSetts\nC3T01L2 - ConfigSecurePass SSH\nC3T01L3 - WLANSetup\n\nComplete the 1st Quiz of Network Sec and Data analysis",
+      "homework": "Complete Part 1: Task 1\n Questions 1.1, 1.2, 2.1,2.2"
     },
     {
       "date": "2027-02-23",
       "unit": "nsda",
-      "topics": "Topic 4- Identity and Access Management (IAM)",
-      "activities": "C3T04L1 - ConfigAAACisctoRtr",
-      "homework": "Complete Part 1: Task 1\nQuestions 1.3, 1.4"
+      "topics": "Topic 2- Data and Database Concepts\nTopic 3- Databases as a repository for data",
+      "activities": "C3T03L1 - MariaDB InstConfig\nC3T03L2 - MongoDB InstConfig\n\nhttps://www.quackit.com/database/tutorial/what_is_a_database.cfm\n\nhttps://sqlbolt.com/ => Please complete Lessons 1 to 5 and 12 to 18 Only",
+      "homework": "Complete Part 1: Task 2: Structured and unstructured database setup"
     },
     {
       "date": "2027-02-25",
@@ -231,9 +231,9 @@
     {
       "date": "2027-03-01",
       "unit": "nsda",
-      "topics": "Topic 5- System logs",
-      "activities": "C3T05L1 - WindowsFW\nC3T05L2 - LogANAChallenge",
-      "homework": "Intro to Logs (TryHackMe)\n\nComplete Part 1: Task 3\nQuestions 3.4"
+      "topics": "Topic 4- Identity and Access Management (IAM)\nTopic 5- System logs",
+      "activities": "C3T04L1 - ConfigAAACisctoRtr\n\nC3T05L1 - WindowsFW\nC3T05L2 - LogANAChallenge",
+      "homework": "Complete Part 1: Task 1\nQuestions 1.3, 1.4\n\nIntro to Logs (TryHackMe)\n\nComplete Part 1: Task 3\nQuestions 3.4"
     },
     {
       "date": "2027-03-02",
@@ -245,7 +245,7 @@
     {
       "date": "2027-03-04",
       "unit": "pentest",
-      "topics": "Topic 5- Reconnaissance  and  Enumeration\nTopic 6 -  Gaining access & Exploitation\n--------\n- Explain Reconnaissance (Nmap)\n- PythonNmap\n\n- Explaning Vsftpd\n- Intro to Metasploit",
+      "topics": "Topic 5- Reconnaissance  and  Enumeration\nTopic 6 -  Gaining access & Exploitation (Part 1)\n--------\n- Explain Reconnaissance (Nmap)\n- PythonNmap\n\n- Explaning Vsftpd\n- Intro to Metasploit",
       "activities": "C2T05L1 - NmapEnumeration\nC2T06L3 - PythonNmap\n\nC2T06L1 - ExploitMetasploitable2\nC2T06L2 - Metasploit\n\nComplete the 1st Quiz of Network and Wen Pentesting",
       "homework": "Nmap (TryHackMe)\nRustScan (TryHackMe)\nMetasploit: Introduction (TryHackMe)\nIce (TryHackMe)\n\nDarknet Diaries - Episode 6 (The Beirut Bank Job)"
     },
@@ -266,8 +266,8 @@
     {
       "date": "2027-03-11",
       "unit": "pentest",
-      "topics": "Topic 6 -  Gaining access & Exploitation\n----------\n- What is Brute force?\n- What is TCP SYN & related attacks?",
-      "activities": "C2T06L4 - BruteForceAttack\nC2T06L5 - Social Engineering Attack\nC2T06L6 - TCP SYN Flood Attacks\n\nhttps://www.phishingbox.com/phishing-iq-test/quiz.php?reset=1\n\nNetwork and webpentesting Assessment explanation",
+      "topics": "Topic 6 -  Gaining access & Exploitation (Part 2)\nTopic 7- Wireless Testing\n----------\n- What is Brute force?\n- What is TCP SYN & related attacks?\n- What is ARP, DNS & related attacks?",
+      "activities": "C2T06L4 - BruteForceAttack\nC2T06L5 - Social Engineering Attack\nC2T06L6 - TCP SYN Flood Attacks\nC2T06L7 - ARP DNS Cachepoision\n\nhttps://howdns.works/\n\nTryHackMe: Wifi Hacking 101 (Aircrackng/wavemon)\nTryHackMe: Wi-Fi Fundamentals and Reconnaissance\n\nhttps://www.phishingbox.com/phishing-iq-test/quiz.php?reset=1\n\nNetwork and webpentesting Assessment explanation",
       "homework": "Hydra (TryHackMe)\nBlue (TryHackMe)\nGeolocating Images (TryHackMe)\n\nDarknet Diaries - Episode 33 (RockYou)\nDarknet Diaries - Episode 26 (IRS)\n\nhttps://www.keepersecurity.com/blog/2023/08/04/understanding-rockyou-txt-a-tool-for-security-and-a-weapon-for-hackers/"
     },
     {
@@ -287,8 +287,8 @@
     {
       "date": "2027-03-18",
       "unit": "pentest",
-      "topics": "What is ARP,DNS & related attacks?\n\nTopic 7- Wireless Testing\nTopic 8- Introduction to web pentesting\nTopic 9- Web Framework and Stacks\nTopic 10- HTTP\nTopic 11- Web app testing",
-      "activities": "https://howdns.works/\n\nC2T06L7 - ARP DNS Cachepoision\n\nTryHackMe: Wifi Hacking 101 (Aircrackng/wavemon)\nTryHackMe: Wi-Fi Fundamentals and Reconnaissance\n\nC2T10L1 - HTTPmethods\nhttps://howhttps.works/why-do-we-need-https/\nHTTP in detail (TryHackMe)\nWeb Application Security (TryHackMe)",
+      "topics": "Topic 8- Introduction to web pentesting\nTopic 9- Web Framework and Stacks\nTopic 10- HTTP\nTopic 11- Web app testing",
+      "activities": "C2T10L1 - HTTPmethods\nhttps://howhttps.works/why-do-we-need-https/\nHTTP in detail (TryHackMe)\nWeb Application Security (TryHackMe)",
       "homework": "Basic CTF Challenges (Link to be provided)\n\nIntroduction to  SIEM (TryHackMe)\n\nIntroduction to OWASP ZAP (TryHackMe)\n\nDarknet Diaries - Episode 84 (Jet-setters)"
     },
     {
