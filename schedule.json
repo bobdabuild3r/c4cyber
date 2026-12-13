@@ -1,5 +1,5 @@
 {
-  "version": "3.6",
+  "version": "3.8",
   "updated": "2026-12-13",
   "course": {
     "title": "22603VIC - Cert IV in Cyber Security (Full time)",
@@ -105,43 +105,51 @@
     {
       "title": "Fundamentals of Cyber Security: Project and Quiz",
       "unit": "fund",
-      "due": "2027-02-21"
+      "due": "2027-02-21",
+      "submitUrl": "https://www.studytafensw.edu.au/unit?id=23602#unitassessment"
     },
     {
       "title": "ICTICT443 Work collaboratively in the ICT industry",
       "unit": "wit",
-      "due": "2027-03-07"
+      "due": "2027-03-07",
+      "submitUrl": "https://www.studytafensw.edu.au/unit?id=23636#unitassessment"
     },
     {
       "title": "Network Security and Data Analysis: Project and Quiz",
       "unit": "nsda",
-      "due": "2027-03-29"
+      "due": "2027-03-29",
+      "submitUrl": "https://www.studytafensw.edu.au/unit?id=23603#unitassessment"
     },
     {
       "title": "Network and Web Pentesting: Project and Quiz",
       "unit": "pentest",
       "due": "2027-04-08",
-      "note": "Due the evening of the lab catch-up day"
+      "note": "Due the evening of the lab catch-up day",
+      "submitUrl": "https://www.studytafensw.edu.au/unit?id=21180#unitassessment"
     },
     {
       "title": "BSBWHS309 Contribute effectively to WHS communication and consultation processes",
       "unit": "wit",
-      "due": "2027-04-18"
+      "due": "2027-04-18",
+      "submitUrl": "https://www.studytafensw.edu.au/unit?id=23685#unitassessment"
     },
     {
       "title": "VU23223 Apply cyber security legislation, privacy and ethical practices",
       "unit": "wit",
-      "due": "2027-05-23"
+      "due": "2027-05-23",
+      "submitUrl": "https://www.studytafensw.edu.au/unit?id=23634#unitassessment"
     },
     {
       "title": "Automate Pentesting: Project and Quiz",
       "unit": "automate",
-      "due": "2027-05-30"
+      "due": "2027-05-30",
+      "submitUrl": "https://www.studytafensw.edu.au/unit?id=21187#unitassessment"
     },
     {
       "title": "Cyber Project: Project and Quiz",
       "unit": "project",
-      "due": "2027-06-13"
+      "due": "2027-06-13",
+      "submitUrl": "https://www.studytafensw.edu.au/unit?id=21183#unitassessment"
     }
   ],
   "sessions": [

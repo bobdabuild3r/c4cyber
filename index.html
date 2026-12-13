@@ -126,6 +126,9 @@ h1 {
 .alert .sub { font-size: 13.5px; color: var(--muted); }
 .submit-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-size: 14.5px; }
 .submit-box a { font-weight: 600; }
+.submit-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 18px; }
+.submit-list li { display: flex; align-items: center; gap: 8px; }
+.submit-list .unit-dot { flex: none; }
 @media (max-width: 760px) { .next-due { margin-left: 0; width: 100%; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .next-due b { margin-right: 6px; } }
 
 .strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -601,13 +604,15 @@ h1 {
     var urgent = upcoming.filter(isUrgent);
     var submit = c.submit && /^https:\/\//.test(c.submit.url || "") ? c.submit : null;
     var submitLink = submit ? '<a href="' + esc(submit.url) + '" target="_blank" rel="noopener">' + esc(submit.name || submit.url) + ' <span aria-hidden="true">↗</span></a>' : "";
+    var submitHref = function (a) { return a && /^https:\/\//.test(a.submitUrl || "") ? a.submitUrl : (submit ? submit.url : ""); };
+    var submitBtn = function (a) { var u = submitHref(a); return u ? '<a class="folder-link" href="' + esc(u) + '" target="_blank" rel="noopener">Submit <span aria-hidden="true">↗</span></a>' : ""; };
     var dn = document.getElementById("due-n");
     dn.textContent = urgent.length ? urgent.length + " due soon" : upcoming.length ? upcoming.length + " open" : "";
     dn.classList.toggle("urgent", urgent.length > 0);
     var al = document.getElementById("alert");
     if (urgent.length) {
       al.innerHTML = '<div class="alert-h">' + (urgent.length === 1 ? "Assessment due within 7 days" : urgent.length + " assessments due within 7 days") + "</div><ul>" +
-        urgent.map(function (a) { var l = diffDays(parseDate(a.due), today); return "<li><b>" + countdown(l).toUpperCase() + "</b>" + esc(a.title) + " · " + fmt(parseDate(a.due)) + "</li>"; }).join("") + "</ul>" +
+        urgent.map(function (a) { var l = diffDays(parseDate(a.due), today); return "<li><b>" + countdown(l).toUpperCase() + "</b>" + esc(a.title) + " · " + fmt(parseDate(a.due)) + (submitHref(a) ? ' · <a href="' + esc(submitHref(a)) + '" target="_blank" rel="noopener">Submit ↗</a>' : "") + "</li>"; }).join("") + "</ul>" +
         (submit ? '<div class="sub">Submit on ' + submitLink + "</div>" : "");
       al.hidden = false;
     }
@@ -624,12 +629,19 @@ h1 {
       if (a === nextA) cls += " next";
       return '<div class="due-row ' + cls + '" role="link" tabindex="0" data-week="' + (wk || "") + '" data-unit="' + esc(a.unit) + '">' +
         '<div class="due-date"><span class="m">' + DOW[d.getDay()] + '</span><span class="d">' + d.getDate() + '</span><span class="m">' + MON[d.getMonth()] + "</span></div>" +
-        '<div><div class="due-title">' + esc(a.title) + "</div>" + (a.note ? '<div class="due-note">' + esc(a.note) + "</div>" : "") + folderLink(a.unit, "Assessment documents", "assessmentFolder") + "</div>" +
+        '<div><div class="due-title">' + esc(a.title) + "</div>" + (a.note ? '<div class="due-note">' + esc(a.note) + "</div>" : "") + folderLink(a.unit, "Assessment documents", "assessmentFolder") + (left >= 0 ? " " + submitBtn(a) : "") + "</div>" +
         '<div class="due-unit"><span class="unit-dot" style="--c:' + unitColor(a.unit) + '"></span>' + unitLabel(a.unit) + (wk ? " · Week " + wk : breakOf(a.due) ? " · " + esc(breakOf(a.due).name) : "") + "</div>" +
         '<span class="count">' + countdown(left) + "</span></div>";
     }
     var closed = assessments.filter(function (a) { return diffDays(parseDate(a.due), today) < 0; });
-    var dueHtml = submit ? '<div class="submit-box"><b>Where to submit assessments:</b> ' + submitLink + "</div>" : "";
+    var seenSub = {}, subLinks = assessments.slice().sort(function (x, y) { return x.due < y.due ? -1 : 1; }).filter(function (a) {
+      var u = submitHref(a); if (!a.submitUrl || seenSub[u]) return false; seenSub[u] = 1; return true;
+    }).map(function (a) {
+      var u = units[a.unit] || {}, name = a.unit === "wit" ? a.title : (u.name || a.title);
+      return '<li><span class="unit-dot" style="--c:' + unitColor(a.unit) + '"></span><a href="' + esc(a.submitUrl) + '" target="_blank" rel="noopener">' + esc(name) + ' <span aria-hidden="true">↗</span></a></li>';
+    });
+    var dueHtml = subLinks.length ? '<div class="submit-box"><b>Where to submit assessments</b><ul class="submit-list">' + subLinks.join("") + "</ul></div>"
+      : submit ? '<div class="submit-box"><b>Where to submit assessments:</b> ' + submitLink + "</div>" : "";
     dueHtml += "<div><h2>Upcoming</h2>" + (upcoming.length ? '<div class="due-table">' + upcoming.map(dueRow).join("") + "</div>" : '<div class="notice">Nothing due. All assessments have closed.</div>') + "</div>";
     if (closed.length) dueHtml += "<div><h2>Closed</h2><div class=\"due-table\">" + closed.map(dueRow).join("") + "</div></div>";
     document.getElementById("due-wrap").innerHTML = dueHtml;
@@ -674,7 +686,7 @@ h1 {
     sessions.forEach(function (x) { var t = splitTopics(x.topics); if (t.part) { var k = x.unit + "|" + t.heads.join("|"); partTotals[k] = (partTotals[k] || 0) + 1; } });
 
     // One due-date row (same look in a teaching week and on a holiday banner)
-    function dueRowHtml(a, d) { var r = { a: a }; return '<div class="row-note duerow' + (d < today ? " past" : "") + (isUrgent(a) ? " urgent" : "") + '" data-unit="' + esc(a.unit) + '">' + dayCell(d) + '<div class="what"><b>Due</b> · ' + esc(a.title) + (a.note ? ' <span style="color:var(--muted)">(' + esc(a.note) + ")</span>" : "") + (folderUrl(a.unit, "assessmentFolder") ? " " + folderLink(a.unit, "Assessment documents", "assessmentFolder") : "") + (isUrgent(a) ? '<span class="when">' + countdown(diffDays(d, today)) + "</span>" : "") + (submit && d >= today ? ' · <a href="' + esc(submit.url) + '" target="_blank" rel="noopener">Submit ↗</a>' : "") + "</div></div>"; }
+    function dueRowHtml(a, d) { var r = { a: a }; return '<div class="row-note duerow' + (d < today ? " past" : "") + (isUrgent(a) ? " urgent" : "") + '" data-unit="' + esc(a.unit) + '">' + dayCell(d) + '<div class="what"><b>Due</b> · ' + esc(a.title) + (a.note ? ' <span style="color:var(--muted)">(' + esc(a.note) + ")</span>" : "") + (folderUrl(a.unit, "assessmentFolder") ? " " + folderLink(a.unit, "Assessment documents", "assessmentFolder") : "") + (isUrgent(a) ? '<span class="when">' + countdown(diffDays(d, today)) + "</span>" : "") + (submitHref(a) && d >= today ? ' · <a href="' + esc(submitHref(a)) + '" target="_blank" rel="noopener">Submit ↗</a>' : "") + "</div></div>"; }
 
     // Weeks
     var html = "";
